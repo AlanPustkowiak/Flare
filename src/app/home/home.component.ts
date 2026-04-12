@@ -9,22 +9,21 @@ import { EmployeeService } from '../employee/employee.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { MatInputModule } from '@angular/material/input';
 
 @Component({
     selector: 'app-home',
     imports: [
-      MatTableModule, 
-      MatIconModule, 
-      MatButtonModule, 
-      RouterLink, 
-      MatFormFieldModule, 
-      MatInputModule,
-      FormsModule, 
-      CommonModule,
-      MatSnackBarModule
-    ],
+    MatTableModule,
+    MatIconModule,
+    MatButtonModule,
+    RouterLink,
+    MatFormFieldModule,
+    MatInputModule,
+    FormsModule,
+    MatSnackBarModule
+],
     templateUrl: './home.component.html',
     styleUrl: './home.component.css'
 })

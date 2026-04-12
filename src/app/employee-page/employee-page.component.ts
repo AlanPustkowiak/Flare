@@ -14,7 +14,7 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatOptionModule } from 
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
-import { CommonModule } from '@angular/common';
+
 
 export const MY_DATE_FORMATS = {
   parse: {
@@ -35,19 +35,18 @@ export const MY_DATE_FORMATS = {
       {provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMATS}
     ],
     imports: [
-      MatFormFieldModule, 
-      MatInputModule, 
-      MatButtonModule, 
-      FormsModule, 
-      MatOptionModule, 
-      ReactiveFormsModule,
-      MatSnackBarModule,
-      MatDatepickerModule,
-      MatSelectModule,
-      MatNativeDateModule,
-      RouterLink,
-      CommonModule
-    ],
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    FormsModule,
+    MatOptionModule,
+    ReactiveFormsModule,
+    MatSnackBarModule,
+    MatDatepickerModule,
+    MatSelectModule,
+    MatNativeDateModule,
+    RouterLink
+],
     templateUrl: './employee-page.component.html',
     styleUrl: './employee-page.component.css'
 })
