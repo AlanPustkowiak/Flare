@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -48,6 +48,7 @@ export const MY_DATE_FORMATS = {
     RouterLink
 ],
     templateUrl: './employee-page.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './employee-page.component.css'
 })
 export class EmployeePageComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { DepartmentService } from '../department/department.service';
@@ -12,6 +12,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
   selector: 'app-department-list',
   imports: [ MatCardModule, RouterLink, MatIconModule, MatButtonModule, MatSnackBarModule ],
   templateUrl: './department-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './department-list.component.css'
 })
 export class DepartmentListComponent {

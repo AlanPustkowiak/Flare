@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { Department } from '../department/department.model';
@@ -12,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
   selector: 'app-department-add',
   imports: [ FormsModule, MatFormFieldModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatSnackBarModule],
   templateUrl: './department-add.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './department-add.component.css'
 })
 export class DepartmentAddComponent {

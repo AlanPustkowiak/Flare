@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import {MatTableModule} from '@angular/material/table';
 import { Router, RouterLink } from '@angular/router';
@@ -25,6 +25,7 @@ import { MatInputModule } from '@angular/material/input';
     MatSnackBarModule
 ],
     templateUrl: './home.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit {
