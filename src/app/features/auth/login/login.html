@@ -1,0 +1,26 @@
+<main class="grid min-h-screen place-items-center bg-surface-container p-6">
+  <mat-card class="w-full max-w-sm" appearance="outlined">
+    <mat-card-content>
+      <div class="flex flex-col items-center gap-4">
+        <img ngSrc="assets/Logo.png" alt="Flare" width="96" height="96" priority />
+        <h1 class="m-0 text-2xl font-medium">Zaloguj się</h1>
+
+        <form class="flex w-full flex-col gap-2" [formRoot]="form">
+          <mat-form-field>
+            <mat-label>Login</mat-label>
+            <input matInput autocomplete="username" [formField]="form.login" />
+            <mat-error>{{ form.login().errors()[0]?.message }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Hasło</mat-label>
+            <input matInput type="password" autocomplete="current-password" [formField]="form.password" />
+            <mat-error>{{ form.password().errors()[0]?.message }}</mat-error>
+          </mat-form-field>
+
+          <button mat-flat-button type="submit" [disabled]="form().submitting()">Zaloguj</button>
+        </form>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</main>

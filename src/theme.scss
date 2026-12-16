@@ -1,0 +1,56 @@
+@use '@angular/material' as mat;
+
+$logo-graphite: #1f3238;
+
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: mat.$orange-palette,
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  margin: 0;
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+}
+
+.mat-toolbar {
+  $on-graphite: var(--mat-sys-inverse-on-surface);
+  $accent: var(--mat-sys-inverse-primary);
+
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: $logo-graphite,
+      container-text-color: $on-graphite,
+    )
+  );
+  @include mat.icon-button-overrides(
+    (
+      icon-color: $on-graphite,
+      state-layer-color: $on-graphite,
+    )
+  );
+  @include mat.tabs-overrides(
+    (
+      container-height: 64px,
+      divider-height: 0,
+      inactive-label-text-color: $on-graphite,
+      inactive-hover-label-text-color: $accent,
+      inactive-focus-label-text-color: $accent,
+      inactive-ripple-color: $on-graphite,
+      active-label-text-color: $accent,
+      active-hover-label-text-color: $accent,
+      active-focus-label-text-color: $accent,
+      active-indicator-color: $accent,
+      active-hover-indicator-color: $accent,
+      active-focus-indicator-color: $accent,
+      active-ripple-color: $accent,
+    )
+  );
+}

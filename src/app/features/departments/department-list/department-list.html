@@ -1,0 +1,24 @@
+<app-page-header title="Departamenty">
+  <a mat-flat-button routerLink="new"><mat-icon>add</mat-icon>Dodaj departament</a>
+</app-page-header>
+
+@if (departments.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  @for (department of departments.value(); track department.id) {
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>{{ department.name }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p class="text-on-surface-variant">{{ department.description }}</p>
+      </mat-card-content>
+    </mat-card>
+  } @empty {
+    @if (!departments.isLoading()) {
+      <p class="text-on-surface-variant">Brak departamentów</p>
+    }
+  }
+</div>
