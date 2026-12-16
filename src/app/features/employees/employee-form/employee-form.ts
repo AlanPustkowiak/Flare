@@ -1,0 +1,71 @@
+import { KeyValuePipe } from '@angular/common';
+import { Component, inject, input, linkedSignal } from '@angular/core';
+import { email, form, FormField, FormRoot, required } from '@angular/forms/signals';
+import { MatAnchor, MatButton } from '@angular/material/button';
+import { MatOption } from '@angular/material/core';
+import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatProgressBar } from '@angular/material/progress-bar';
+import { MatSelect } from '@angular/material/select';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router, RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { PageHeader } from '../../../shared/page-header';
+import { Department } from '../../departments/department';
+import { DepartmentApi } from '../../departments/department-api';
+import { EmployeeDraft, employeeStatusLabels, toDraft } from '../employee';
+import { EmployeeApi } from '../employee-api';
+
+@Component({
+  selector: 'app-employee-form',
+  imports: [
+    KeyValuePipe,
+    FormRoot,
+    FormField,
+    RouterLink,
+    MatFormField,
+    MatLabel,
+    MatError,
+    MatInput,
+    MatSelect,
+    MatOption,
+    MatButton,
+    MatAnchor,
+    MatProgressBar,
+    PageHeader,
+  ],
+  templateUrl: './employee-form.html',
+})
+export default class EmployeeForm {
+  readonly id = input<string>();
+
+  private readonly api = inject(EmployeeApi);
+  private readonly router = inject(Router);
+  private readonly snackBar = inject(MatSnackBar);
+
+  protected readonly employee = this.api.get(this.id);
+  protected readonly departments = inject(DepartmentApi).list();
+  protected readonly statusLabels = employeeStatusLabels;
+  protected readonly form = form(
+    linkedSignal<EmployeeDraft>(() => toDraft(this.employee.value())),
+    (employee) => {
+      required(employee.name, { message: 'Podaj imię i nazwisko' });
+      required(employee.email, { message: 'Podaj email' });
+      email(employee.email, { message: 'Niepoprawny email' });
+      required(employee.jobTitle, { message: 'Podaj stanowisko' });
+      required(employee.department, { message: 'Wybierz departament' });
+      required(employee.hireDate, { message: 'Podaj datę zatrudnienia' });
+    },
+    {
+      submission: {
+        action: async (employee) => {
+          await firstValueFrom(this.api.save(employee().value()));
+          this.snackBar.open('Zapisano pracownika');
+          await this.router.navigate(['/employees']);
+        },
+      },
+    },
+  );
+
+  protected readonly sameId = (a: Department | null, b: Department | null) => a?.id === b?.id;
+}

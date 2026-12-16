@@ -1,0 +1,14 @@
+import { Employee } from './employee';
+
+export const employee: Employee = {
+  id: 1,
+  name: 'Jan Kowalski',
+  email: 'jan@flare.pl',
+  phone: null,
+  jobTitle: 'Developer',
+  dateOfBirth: null,
+  department: { id: 1, name: 'IT', description: null },
+  workLocation: null,
+  hireDate: '2025-03-01',
+  status: 'ON_LEAVE',
+};

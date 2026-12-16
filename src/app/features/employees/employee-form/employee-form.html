@@ -1,0 +1,67 @@
+<div class="max-w-xl">
+  <app-page-header [title]="id() ? 'Edytuj pracownika' : 'Nowy pracownik'" />
+
+  @if (employee.isLoading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  <form class="flex flex-col gap-2" [formRoot]="form">
+    <mat-form-field>
+      <mat-label>Imię i nazwisko</mat-label>
+      <input matInput [formField]="form.name" />
+      <mat-error>{{ form.name().errors()[0]?.message }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input matInput type="email" [formField]="form.email" />
+      <mat-error>{{ form.email().errors()[0]?.message }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Stanowisko</mat-label>
+      <input matInput [formField]="form.jobTitle" />
+      <mat-error>{{ form.jobTitle().errors()[0]?.message }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Telefon</mat-label>
+      <input matInput type="tel" [formField]="form.phone" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Lokalizacja</mat-label>
+      <input matInput [formField]="form.workLocation" />
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Departament</mat-label>
+      <mat-select [formField]="form.department" [compareWith]="sameId">
+        @for (department of departments.value(); track department.id) {
+          <mat-option [value]="department">{{ department.name }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ form.department().errors()[0]?.message }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Data zatrudnienia</mat-label>
+      <input matInput type="date" [formField]="form.hireDate" />
+      <mat-error>{{ form.hireDate().errors()[0]?.message }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Status</mat-label>
+      <mat-select [formField]="form.status">
+        @for (status of statusLabels | keyvalue; track status.key) {
+          <mat-option [value]="status.key">{{ status.value }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="flex justify-end gap-2">
+      <a mat-button routerLink="/employees">Anuluj</a>
+      <button mat-flat-button type="submit" [disabled]="form().submitting()">Zapisz</button>
+    </div>
+  </form>
+</div>
