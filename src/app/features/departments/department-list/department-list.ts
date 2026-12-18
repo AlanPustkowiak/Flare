@@ -1,10 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { MatAnchor } from '@angular/material/button';
-import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/material/card';
+import { MatAnchor, MatIconButton } from '@angular/material/button';
+import { MatCard, MatCardActions, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { injectConfirmDelete } from '../../../shared/confirm-delete';
 import { PageHeader } from '../../../shared/page-header';
+import { Department } from '../department';
 import { DepartmentApi } from '../department-api';
 
 @Component({
@@ -12,16 +16,29 @@ import { DepartmentApi } from '../department-api';
   imports: [
     RouterLink,
     MatAnchor,
+    MatIconButton,
     MatIcon,
     MatProgressBar,
     MatCard,
     MatCardHeader,
     MatCardTitle,
     MatCardContent,
+    MatCardActions,
     PageHeader,
   ],
   templateUrl: './department-list.html',
 })
 export default class DepartmentList {
-  protected readonly departments = inject(DepartmentApi).list();
+  private readonly api = inject(DepartmentApi);
+  private readonly snackBar = inject(MatSnackBar);
+  private readonly confirmDelete = injectConfirmDelete();
+
+  protected readonly departments = this.api.list();
+
+  protected async delete(department: Department) {
+    if (!(await this.confirmDelete(`Usunąć departament ${department.name}?`))) return;
+    await firstValueFrom(this.api.delete(department.id));
+    this.snackBar.open('Usunięto departament');
+    this.departments.reload();
+  }
 }

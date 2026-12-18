@@ -1,5 +1,9 @@
 <div class="max-w-xl">
-  <app-page-header title="Nowy departament" />
+  <app-page-header [title]="id() ? 'Edytuj departament' : 'Nowy departament'" />
+
+  @if (department.isLoading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
 
   <form class="flex flex-col gap-2" [formRoot]="form">
     <mat-form-field>

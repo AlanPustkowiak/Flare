@@ -10,11 +10,18 @@
   @for (department of departments.value(); track department.id) {
     <mat-card appearance="outlined">
       <mat-card-header>
-        <mat-card-title>{{ department.name }}</mat-card-title>
+        <mat-card-title>
+          <a class="text-primary hover:underline" [routerLink]="[department.id]">{{ department.name }}</a>
+        </mat-card-title>
       </mat-card-header>
       <mat-card-content>
         <p class="text-on-surface-variant">{{ department.description }}</p>
       </mat-card-content>
+      <mat-card-actions align="end">
+        <button mat-icon-button type="button" aria-label="Usuń departament" (click)="delete(department)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-actions>
     </mat-card>
   } @empty {
     @if (!departments.isLoading()) {
