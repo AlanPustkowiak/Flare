@@ -2,18 +2,40 @@
   <a mat-flat-button routerLink="new"><mat-icon>add</mat-icon>Dodaj pracownika</a>
 </app-page-header>
 
-<mat-form-field class="w-full max-w-sm">
-  <mat-label>Szukaj</mat-label>
-  <mat-icon matPrefix>search</mat-icon>
-  <input matInput [formField]="search.query" />
-</mat-form-field>
+<div class="flex flex-wrap gap-4">
+  <mat-form-field class="w-full max-w-sm">
+    <mat-label>Szukaj</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [formField]="filter.query" />
+  </mat-form-field>
+
+  <mat-form-field class="w-48">
+    <mat-label>Status</mat-label>
+    <mat-select [formField]="filter.status">
+      <mat-option [value]="null">Wszystkie</mat-option>
+      @for (status of statusLabels | keyvalue; track status.key) {
+        <mat-option [value]="status.key">{{ status.value }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="w-56">
+    <mat-label>Departament</mat-label>
+    <mat-select [formField]="filter.departmentId">
+      <mat-option [value]="null">Wszystkie</mat-option>
+      @for (department of departments.value(); track department.id) {
+        <mat-option [value]="department.id">{{ department.name }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>
 
 @if (employees.isLoading()) {
   <mat-progress-bar mode="indeterminate" />
 }
 
 <div class="overflow-x-auto">
-  <table mat-table [dataSource]="employees.value()">
+  <table mat-table [dataSource]="employees.value()?.content ?? []">
     <ng-container matColumnDef="name">
       <th mat-header-cell *matHeaderCellDef>Imię i nazwisko</th>
       <td mat-cell *matCellDef="let employee">
@@ -62,3 +84,11 @@
     </tr>
   </table>
 </div>
+
+<mat-paginator
+  [length]="employees.value()?.page.totalElements ?? 0"
+  [pageIndex]="pageIndex()"
+  [pageSize]="pageSize()"
+  [pageSizeOptions]="[10, 20, 50, 100]"
+  (page)="changePage($event)"
+/>

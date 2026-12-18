@@ -11,7 +11,20 @@ export class DepartmentApi {
     return httpResource<Department[]>(() => this.url, { defaultValue: [] });
   }
 
-  create(department: DepartmentDraft) {
-    return this.http.post<Department>(this.url, department);
+  get(id: () => string | undefined) {
+    return httpResource<Department>(() => {
+      const departmentId = id();
+      return departmentId ? `${this.url}/${departmentId}` : undefined;
+    });
+  }
+
+  save(department: DepartmentDraft) {
+    return department.id
+      ? this.http.put<Department>(`${this.url}/${String(department.id)}`, department)
+      : this.http.post<Department>(this.url, department);
+  }
+
+  delete(id: number) {
+    return this.http.delete(`${this.url}/${String(id)}`);
   }
 }

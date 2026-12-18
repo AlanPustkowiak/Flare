@@ -9,6 +9,12 @@ export const employeeStatusLabels: Record<EmployeeStatus, string> = {
   TERMINATED: 'Zwolniony',
 };
 
+export interface EmployeeFilter {
+  query: string;
+  status: EmployeeStatus | null;
+  departmentId: number | null;
+}
+
 export interface Employee {
   id: number;
   name: string;

@@ -1,15 +1,20 @@
 import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Employee, EmployeeDraft } from './employee';
+import { Page } from '../../core/page';
+import { Employee, EmployeeDraft, EmployeeFilter } from './employee';
 
 @Service()
 export class EmployeeApi {
   private readonly http = inject(HttpClient);
   private readonly url = '/api/employees';
 
-  search(query: () => string) {
-    return httpResource<Employee[]>(() => ({ url: `${this.url}/search`, params: { query: query() } }), {
-      defaultValue: [],
+  list(request: () => EmployeeFilter & { page: number; size: number }) {
+    return httpResource<Page<Employee>>(() => {
+      const { status, departmentId, ...params } = request();
+      return {
+        url: this.url,
+        params: { ...params, ...(status ? { status } : {}), ...(departmentId === null ? {} : { departmentId }) },
+      };
     });
   }
 
