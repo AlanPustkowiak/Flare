@@ -6,11 +6,19 @@
   }
 
   <form class="flex flex-col gap-2" [formRoot]="form">
-    <mat-form-field>
-      <mat-label>Imię i nazwisko</mat-label>
-      <input matInput [formField]="form.name" />
-      <mat-error>{{ form.name().errors()[0]?.message }}</mat-error>
-    </mat-form-field>
+    <div class="flex flex-wrap gap-x-4 gap-y-2">
+      <mat-form-field class="flex-1">
+        <mat-label>Imię</mat-label>
+        <input matInput [formField]="form.firstName" />
+        <mat-error>{{ form.firstName().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="flex-1">
+        <mat-label>Nazwisko</mat-label>
+        <input matInput [formField]="form.lastName" />
+        <mat-error>{{ form.lastName().errors()[0]?.message }}</mat-error>
+      </mat-form-field>
+    </div>
 
     <mat-form-field>
       <mat-label>Email</mat-label>

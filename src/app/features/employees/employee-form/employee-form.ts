@@ -49,7 +49,8 @@ export default class EmployeeForm {
   protected readonly form = form(
     linkedSignal<EmployeeDraft>(() => toDraft(this.employee.value())),
     (employee) => {
-      required(employee.name, { message: 'Podaj imię i nazwisko' });
+      required(employee.firstName, { message: 'Podaj imię' });
+      required(employee.lastName, { message: 'Podaj nazwisko' });
       required(employee.email, { message: 'Podaj email' });
       email(employee.email, { message: 'Niepoprawny email' });
       required(employee.jobTitle, { message: 'Podaj stanowisko' });

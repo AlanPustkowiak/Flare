@@ -2,7 +2,8 @@ import { Employee } from './employee';
 
 export const employee: Employee = {
   id: 1,
-  name: 'Jan Kowalski',
+  firstName: 'Jan',
+  lastName: 'Kowalski',
   email: 'jan@flare.pl',
   phone: null,
   jobTitle: 'Developer',

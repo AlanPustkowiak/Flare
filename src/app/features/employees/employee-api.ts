@@ -8,7 +8,7 @@ export class EmployeeApi {
   private readonly http = inject(HttpClient);
   private readonly url = '/api/employees';
 
-  list(request: () => EmployeeFilter & { page: number; size: number }) {
+  list(request: () => EmployeeFilter & { page: number; size: number; sort: string }) {
     return httpResource<Page<Employee>>(() => {
       const { status, departmentId, ...params } = request();
       return {
