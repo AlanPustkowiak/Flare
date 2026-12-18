@@ -36,6 +36,12 @@ body {
       state-layer-color: $on-graphite,
     )
   );
+  @include mat.button-overrides(
+    (
+      text-label-text-color: $on-graphite,
+      text-state-layer-color: $on-graphite,
+    )
+  );
   @include mat.tabs-overrides(
     (
       container-height: 64px,

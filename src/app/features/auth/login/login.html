@@ -7,9 +7,9 @@
 
         <form class="flex w-full flex-col gap-2" [formRoot]="form">
           <mat-form-field>
-            <mat-label>Login</mat-label>
-            <input matInput autocomplete="username" [formField]="form.login" />
-            <mat-error>{{ form.login().errors()[0]?.message }}</mat-error>
+            <mat-label>Email</mat-label>
+            <input matInput type="email" autocomplete="username" [formField]="form.email" />
+            <mat-error>{{ form.email().errors()[0]?.message }}</mat-error>
           </mat-form-field>
 
           <mat-form-field>
@@ -20,6 +20,10 @@
 
           <button mat-flat-button type="submit" [disabled]="form().submitting()">Zaloguj</button>
         </form>
+
+        <p class="m-0 text-center text-sm text-on-surface-variant">
+          Nie pamiętasz hasła? Skontaktuj się z administratorem.
+        </p>
       </div>
     </mat-card-content>
   </mat-card>

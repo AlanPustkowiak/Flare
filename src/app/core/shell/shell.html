@@ -1,6 +1,8 @@
 <mat-toolbar class="gap-4">
-  <img ngSrc="assets/Logo.png" alt="" width="40" height="40" />
-  <span>Flare</span>
+  <a routerLink="/" class="flex items-center gap-4 text-inherit no-underline">
+    <img ngSrc="assets/Logo.png" alt="" width="40" height="40" />
+    <span>Flare</span>
+  </a>
   <nav mat-tab-nav-bar mat-stretch-tabs="false" class="flex-1" [tabPanel]="panel">
     @for (link of links; track link.path) {
       <a mat-tab-link [routerLink]="link.path" routerLinkActive #active="routerLinkActive" [active]="active.isActive">
@@ -8,9 +10,16 @@
       </a>
     }
   </nav>
-  <a mat-icon-button routerLink="/login" aria-label="Wyloguj">
-    <mat-icon>logout</mat-icon>
-  </a>
+  <button mat-button type="button" [matMenuTriggerFor]="userMenu">
+    <mat-icon>account_circle</mat-icon>
+    {{ auth.currentUser()?.firstName }}
+  </button>
+  <mat-menu #userMenu xPosition="before">
+    <button mat-menu-item type="button" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Wyloguj
+    </button>
+  </mat-menu>
 </mat-toolbar>
 <mat-tab-nav-panel #panel>
   <main class="mx-auto max-w-6xl p-6">
