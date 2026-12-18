@@ -9,6 +9,7 @@ import { MatInput } from '@angular/material/input';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatSelect } from '@angular/material/select';
+import { MatSort, MatSortHeader, Sort } from '@angular/material/sort';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { RouterLink } from '@angular/router';
@@ -37,6 +38,8 @@ import { EmployeeApi } from '../employee-api';
     MatPaginator,
     MatProgressBar,
     MatTableModule,
+    MatSort,
+    MatSortHeader,
     PageHeader,
   ],
   templateUrl: './employee-list.html',
@@ -54,15 +57,21 @@ export default class EmployeeList {
       debounce(filter.query, 300);
     },
   );
+  protected readonly sort = signal<Sort>({ active: 'lastName', direction: 'asc' });
   protected readonly pageSize = signal(20);
-  protected readonly pageIndex = linkedSignal({ source: () => this.filter().value(), computation: () => 0 });
+  protected readonly pageIndex = linkedSignal({
+    source: () => [this.filter().value(), this.sort()],
+    computation: () => 0,
+  });
   protected readonly employees = this.api.list(() => ({
     ...this.filter().value(),
     page: this.pageIndex(),
     size: this.pageSize(),
+    sort: `${this.sort().active},${this.sort().direction}`,
   }));
   protected readonly columns = [
-    'name',
+    'lastName',
+    'firstName',
     'email',
     'jobTitle',
     'phone',
@@ -82,7 +91,7 @@ export default class EmployeeList {
   }
 
   protected async delete(employee: Employee) {
-    if (!(await this.confirmDelete(`Usunąć pracownika ${employee.name}?`))) return;
+    if (!(await this.confirmDelete(`Usunąć pracownika ${employee.firstName} ${employee.lastName}?`))) return;
     await firstValueFrom(this.api.delete(employee.id));
     this.snackBar.open('Usunięto pracownika');
     const lastOnPage = this.employees.value()?.content.length === 1;
