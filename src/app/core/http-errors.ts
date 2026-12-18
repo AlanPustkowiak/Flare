@@ -1,7 +1,9 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
+import { Auth } from './auth/auth';
 
 interface ProblemDetail {
   status: number;
@@ -11,9 +13,18 @@ interface ProblemDetail {
 
 export const httpErrors: HttpInterceptorFn = (request, next) => {
   const snackBar = inject(MatSnackBar);
+  const auth = inject(Auth);
+  const router = inject(Router);
   return next(request).pipe(
     catchError((error: HttpErrorResponse) => {
-      snackBar.open(errorMessage(error));
+      if (error.status !== 401) {
+        snackBar.open(errorMessage(error));
+      } else if (!request.url.startsWith('/api/auth/')) {
+        // A 401 from /api/auth/ (wrong password, not logged in yet) is handled by the caller.
+        auth.currentUser.set(null);
+        snackBar.open('Sesja wygasła. Zaloguj się ponownie');
+        void router.navigate(['/login'], { queryParams: { returnUrl: router.url } });
+      }
       return throwError(() => error);
     }),
   );
@@ -26,6 +37,6 @@ export function errorMessage(response: HttpErrorResponse): string {
   return body.errors?.length ? body.errors.map(({ message }) => message).join(', ') : body.detail;
 }
 
-function isProblemDetail(body: unknown): body is ProblemDetail {
+export function isProblemDetail(body: unknown): body is ProblemDetail {
   return typeof body === 'object' && body !== null && 'detail' in body && typeof body.detail === 'string';
 }

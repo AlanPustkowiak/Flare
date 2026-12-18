@@ -1,0 +1,38 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Service, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+
+export type Role = 'EMPLOYEE' | 'MANAGER' | 'HR' | 'ADMIN';
+
+export interface CurrentUser {
+  id: number;
+  firstName: string;
+  role: Role;
+  mustChangePassword: boolean;
+}
+
+@Service()
+export class Auth {
+  private readonly http = inject(HttpClient);
+
+  readonly currentUser = signal<CurrentUser | null>(null);
+
+  async load() {
+    try {
+      this.currentUser.set(await firstValueFrom(this.http.get<CurrentUser>('/api/auth/me')));
+    } catch {
+      // 401 just means "not logged in"; other errors already got a snackbar from the interceptor.
+      this.currentUser.set(null);
+    }
+  }
+
+  async login(email: string, password: string) {
+    await firstValueFrom(this.http.post('/api/auth/login', new HttpParams({ fromObject: { email, password } })));
+    await this.load();
+  }
+
+  async logout() {
+    await firstValueFrom(this.http.post('/api/auth/logout', null));
+    this.currentUser.set(null);
+  }
+}
