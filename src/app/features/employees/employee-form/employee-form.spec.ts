@@ -35,7 +35,8 @@ describe('EmployeeForm', () => {
     await submit();
 
     http.expectNone('/api/employees');
-    expect(element.textContent).toContain('Podaj imię i nazwisko');
+    expect(element.textContent).toContain('Podaj imię');
+    expect(element.textContent).toContain('Podaj nazwisko');
     expect(element.textContent).toContain('Wybierz departament');
   });
 
@@ -45,7 +46,12 @@ describe('EmployeeForm', () => {
 
     await submit();
     const request = http.expectOne({ method: 'PUT', url: '/api/employees/1' });
-    expect(request.request.body).toMatchObject({ name: 'Jan Kowalski', phone: '', department: { id: 1 } });
+    expect(request.request.body).toMatchObject({
+      firstName: 'Jan',
+      lastName: 'Kowalski',
+      phone: '',
+      department: { id: 1 },
+    });
     request.flush(employee);
     await vi.waitFor(() => {
       expect(navigate).toHaveBeenCalledWith(['/employees']);

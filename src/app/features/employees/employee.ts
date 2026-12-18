@@ -17,7 +17,8 @@ export interface EmployeeFilter {
 
 export interface Employee {
   id: number;
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
   phone: string | null;
   jobTitle: string;
@@ -39,7 +40,8 @@ export const toDraft = (employee?: Employee): EmployeeDraft =>
   employee
     ? { ...employee, phone: employee.phone ?? '', workLocation: employee.workLocation ?? '' }
     : {
-        name: '',
+        firstName: '',
+        lastName: '',
         email: '',
         phone: '',
         jobTitle: '',
