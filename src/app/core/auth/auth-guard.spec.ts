@@ -15,6 +15,7 @@ describe('authGuard', () => {
         provideRouter([
           { path: 'login', component: Blank },
           { path: 'employees', component: Blank, canActivate: [authGuard] },
+          { path: 'change-password', component: Blank, canActivate: [authGuard] },
         ]),
       ],
     });
@@ -36,5 +37,16 @@ describe('authGuard', () => {
     await router.navigateByUrl('/employees');
 
     expect(router.url).toBe('/employees');
+  });
+
+  it('keeps a user with a temporary password on the password change', async () => {
+    const router = setUp();
+    TestBed.inject(Auth).currentUser.set({ id: 1, firstName: 'Jan', role: 'EMPLOYEE', mustChangePassword: true });
+
+    await router.navigateByUrl('/employees');
+    expect(router.url).toBe('/change-password');
+
+    await router.navigateByUrl('/change-password');
+    expect(router.url).toBe('/change-password');
   });
 });

@@ -31,6 +31,11 @@ export class Auth {
     await this.load();
   }
 
+  async changePassword(currentPassword: string, newPassword: string) {
+    await firstValueFrom(this.http.put('/api/auth/password', { currentPassword, newPassword }));
+    await this.load();
+  }
+
   async logout() {
     await firstValueFrom(this.http.post('/api/auth/logout', null));
     this.currentUser.set(null);
