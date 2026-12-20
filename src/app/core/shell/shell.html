@@ -15,6 +15,10 @@
     {{ auth.currentUser()?.firstName }}
   </button>
   <mat-menu #userMenu xPosition="before">
+    <a mat-menu-item routerLink="/change-password">
+      <mat-icon>password</mat-icon>
+      Zmień hasło
+    </a>
     <button mat-menu-item type="button" (click)="logout()">
       <mat-icon>logout</mat-icon>
       Wyloguj
