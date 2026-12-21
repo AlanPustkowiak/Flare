@@ -4,10 +4,18 @@
     <span>Flare</span>
   </a>
   <nav mat-tab-nav-bar mat-stretch-tabs="false" class="flex-1" [tabPanel]="panel">
-    @for (link of links; track link.path) {
-      <a mat-tab-link [routerLink]="link.path" routerLinkActive #active="routerLinkActive" [active]="active.isActive">
-        {{ link.label }}
-      </a>
+    @for (section of sections; track section.label) {
+      <button mat-tab-link type="button" [matMenuTriggerFor]="sectionMenu" [active]="isSectionActive(section)">
+        {{ section.label }}
+      </button>
+      <mat-menu #sectionMenu>
+        @for (item of section.items; track item.path) {
+          <a mat-menu-item [routerLink]="item.path" routerLinkActive="bg-secondary-container">
+            <mat-icon>{{ item.icon }}</mat-icon>
+            {{ item.label }}
+          </a>
+        }
+      </mat-menu>
     }
   </nav>
   <button mat-button type="button" [matMenuTriggerFor]="userMenu">

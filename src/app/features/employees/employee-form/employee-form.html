@@ -1,5 +1,5 @@
-<div class="max-w-xl">
-  <app-page-header [title]="id() ? 'Edytuj pracownika' : 'Nowy pracownik'" />
+<div class="mx-auto max-w-xl">
+  <app-page-header [title]="id() ? 'Edytuj pracownika' : 'Nowy pracownik'" centered />
 
   @if (employee.isLoading()) {
     <mat-progress-bar mode="indeterminate" />
@@ -54,11 +54,10 @@
 
     <app-employee-picker label="Przełożony" [excludeId]="employee.value()?.id" [formField]="form.manager" />
 
-    <mat-form-field>
-      <mat-label>Data zatrudnienia</mat-label>
-      <input matInput type="date" [formField]="form.hireDate" />
-      <mat-error>{{ form.hireDate().errors()[0]?.message }}</mat-error>
-    </mat-form-field>
+    <div class="flex flex-wrap gap-x-4 gap-y-2">
+      <app-date-field class="flex-1" label="Data urodzenia" [maxDate]="yesterday" [formField]="form.dateOfBirth" />
+      <app-date-field class="flex-1" label="Data zatrudnienia" [formField]="form.hireDate" />
+    </div>
 
     <mat-form-field>
       <mat-label>Status</mat-label>

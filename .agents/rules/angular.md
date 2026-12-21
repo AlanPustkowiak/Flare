@@ -35,7 +35,7 @@
 - **Signal Forms** (`@angular/forms/signals`, stable in v22): `form(model, schema, { submission: { action } })`, `<form [formRoot]="form">` (handles submit and `novalidate`), `[formField]` on the controls, validators with a Polish `message` in the schema.
 - The submit button is `type="submit"`, blocked while `form().submitting()`. Errors go in `<mat-error>{{ form.x().errors()[0]?.message }}</mat-error>`.
 - The form model is separate from the API model when they differ (e.g. `null` from the backend → `''` in text fields): a `toDraft()` function next to the model type. Edit forms: `form(linkedSignal(() => toDraft(resource.value())))`.
-- Dates as ISO strings `yyyy-MM-dd` (the same format as `LocalDate` in the backend), field `<input matInput type="date">`. No `Date` objects in models, so no time zone shifts.
+- Dates as ISO strings `yyyy-MM-dd` (the same format as `LocalDate` in the backend), edited through `<app-date-field>` (`shared/date-field`, Material `MatDatepicker` with `IsoDateAdapter`). No `Date` objects in models, so no time zone shifts.
 - Don't mix in `ngModel` or Reactive Forms.
 
 ## Routing

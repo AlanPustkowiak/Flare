@@ -1,0 +1,19 @@
+<mat-form-field class="w-full">
+  <mat-label>{{ label() }}</mat-label>
+  <input
+    matInput
+    placeholder="RRRR-MM-DD"
+    [matDatepicker]="picker"
+    [value]="pickerDate()"
+    [max]="maxPickerDate()"
+    [disabled]="disabled()"
+    [required]="required()"
+    [errorStateMatcher]="errorStateMatcher"
+    (input)="onInput($event)"
+    (dateChange)="onDateChange($event)"
+    (blur)="touch.emit()"
+  />
+  <mat-datepicker-toggle matIconSuffix [for]="picker" />
+  <mat-datepicker #picker />
+  <mat-error>{{ errors()[0]?.message }}</mat-error>
+</mat-form-field>

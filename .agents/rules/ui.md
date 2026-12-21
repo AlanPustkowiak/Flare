@@ -19,8 +19,8 @@ Goal: every screen looks like part of one product. Same colors, spacing, compone
 ## Page layout
 
 - Every view starts with `<app-page-header title="…">` (from `shared/`), with action buttons projected inside it (e.g. "Dodaj").
-- The view container (`mx-auto max-w-6xl p-6`) comes from `core/shell`, so pages don't repeat it. Form views are wrapped in `max-w-xl`.
-- Navigation: `mat-tab-nav-bar` in the shell's toolbar. A new area means a new entry in `Shell.links`.
+- The view container (`mx-auto max-w-6xl p-6`) comes from `core/shell`, so pages don't repeat it. Form views are centered in `mx-auto max-w-xl` with `<app-page-header title="…" centered />`.
+- Navigation: `mat-tab-nav-bar` in the shell's toolbar with dropdown menus grouped by domain module (`Shell.sections`, e.g. `HR`).
 - Spacing on a 4px grid through Tailwind classes (`gap-4`, `p-6`, `mt-2`). Form fields in a column with `gap-2`.
 - Lists/tables in `mat-card` or directly on the page, consistent within an area.
 
@@ -42,6 +42,6 @@ Goal: every screen looks like part of one product. Same colors, spacing, compone
 ## Text and accessibility
 
 - All text in Polish, consistent terminology, sentence case ("Dodaj pracownika", not "Dodaj Pracownika").
-- Dates: `<input matInput type="date">` inside `mat-form-field`.
+- Dates: `<app-date-field>` (`shared/date-field`) using Material `MatDatepicker` and ISO `yyyy-MM-dd` everywhere (manual typing + Polish calendar).
 - Every field has a `mat-label`. Clickable list items are links (`<a routerLink>`) or buttons, so they work from the keyboard.
 - Icons: `mat-icon` with Material Icons ligatures.

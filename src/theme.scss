@@ -46,6 +46,8 @@ body {
     (
       container-height: 64px,
       divider-height: 0,
+      label-text-size: var(--mat-sys-title-medium-size),
+      label-text-weight: var(--mat-sys-title-medium-weight),
       inactive-label-text-color: $on-graphite,
       inactive-hover-label-text-color: $accent,
       inactive-focus-label-text-color: $accent,

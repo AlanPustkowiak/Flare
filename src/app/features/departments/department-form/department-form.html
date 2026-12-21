@@ -1,5 +1,5 @@
-<div class="max-w-xl">
-  <app-page-header [title]="id() ? 'Edytuj departament' : 'Nowy departament'" />
+<div class="mx-auto max-w-xl">
+  <app-page-header [title]="id() ? 'Edytuj departament' : 'Nowy departament'" centered />
 
   @if (department.isLoading()) {
     <mat-progress-bar mode="indeterminate" />
