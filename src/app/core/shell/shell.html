@@ -6,10 +6,7 @@
   <nav mat-tab-nav-bar mat-stretch-tabs="false" class="flex-1" [tabPanel]="panel">
     @for (section of sections; track section.label) {
       <button mat-tab-link type="button" [matMenuTriggerFor]="sectionMenu" [active]="isSectionActive(section)">
-        <span class="flex items-center gap-1">
-          {{ section.label }}
-          <mat-icon>arrow_drop_down</mat-icon>
-        </span>
+        {{ section.label }}
       </button>
       <mat-menu #sectionMenu>
         @for (item of section.items; track item.path) {
