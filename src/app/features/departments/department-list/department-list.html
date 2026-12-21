@@ -15,7 +15,15 @@
         </mat-card-title>
       </mat-card-header>
       <mat-card-content>
-        <p class="text-on-surface-variant">{{ department.description }}</p>
+        @if (department.description) {
+          <p class="text-on-surface-variant">{{ department.description }}</p>
+        }
+        @if (department.head) {
+          <p class="mt-2 text-sm text-on-surface-variant">
+            Kierownik:
+            <span class="text-on-surface">{{ department.head.firstName }} {{ department.head.lastName }}</span>
+          </p>
+        }
       </mat-card-content>
       <mat-card-actions align="end">
         <button mat-icon-button type="button" aria-label="Usuń departament" (click)="delete(department)">

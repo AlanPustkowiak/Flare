@@ -8,6 +8,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { PageHeader } from '../../../shared/page-header';
+import { EmployeePicker } from '../../employees/employee-picker/employee-picker';
 import { DepartmentDraft, toDraft } from '../department';
 import { DepartmentApi } from '../department-api';
 
@@ -25,6 +26,7 @@ import { DepartmentApi } from '../department-api';
     MatAnchor,
     MatProgressBar,
     PageHeader,
+    EmployeePicker,
   ],
   templateUrl: './department-form.html',
 })

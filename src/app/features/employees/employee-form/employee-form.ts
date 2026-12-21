@@ -15,6 +15,7 @@ import { Department } from '../../departments/department';
 import { DepartmentApi } from '../../departments/department-api';
 import { EmployeeDraft, employeeStatusLabels, toDraft } from '../employee';
 import { EmployeeApi } from '../employee-api';
+import { EmployeePicker } from '../employee-picker/employee-picker';
 
 @Component({
   selector: 'app-employee-form',
@@ -33,6 +34,7 @@ import { EmployeeApi } from '../employee-api';
     MatAnchor,
     MatProgressBar,
     PageHeader,
+    EmployeePicker,
   ],
   templateUrl: './employee-form.html',
 })

@@ -14,8 +14,16 @@ describe('DepartmentList', () => {
     const http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(DepartmentList);
     fixture.detectChanges();
-    http.expectOne('/api/departments').flush([{ id: 3, name: 'IT', description: null }]);
+    http.expectOne('/api/departments').flush([
+      {
+        id: 3,
+        name: 'IT',
+        description: null,
+        head: { id: 2, firstName: 'Anna', lastName: 'Nowak', jobTitle: 'Dyrektor' },
+      },
+    ]);
     await fixture.whenStable();
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Kierownik: Anna Nowak');
 
     const loader = TestbedHarnessEnvironment.loader(fixture);
     await (await loader.getHarness(MatButtonHarness.with({ selector: '[aria-label="Usuń departament"]' }))).click();
