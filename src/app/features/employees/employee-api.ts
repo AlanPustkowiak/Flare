@@ -18,6 +18,15 @@ export class EmployeeApi {
     });
   }
 
+  search(query: () => string | undefined) {
+    return httpResource<Page<Employee>>(() => {
+      const value = query();
+      return value === undefined
+        ? undefined
+        : { url: this.url, params: { query: value, page: 0, size: 10, sort: 'lastName,asc' } };
+    });
+  }
+
   get(id: () => string | undefined) {
     return httpResource<Employee>(() => {
       const employeeId = id();

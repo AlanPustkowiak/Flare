@@ -13,7 +13,12 @@ describe('DepartmentForm', () => {
     const fixture = TestBed.createComponent(DepartmentForm);
     fixture.componentRef.setInput('id', '7');
     fixture.detectChanges();
-    http.expectOne('/api/departments/7').flush({ id: 7, name: 'IT', description: null });
+    http.expectOne('/api/departments/7').flush({
+      id: 7,
+      name: 'IT',
+      description: null,
+      head: { id: 2, firstName: 'Anna', lastName: 'Nowak', jobTitle: 'Dyrektor' },
+    });
     await fixture.whenStable();
 
     const element = fixture.nativeElement as HTMLElement;
@@ -22,8 +27,13 @@ describe('DepartmentForm', () => {
     await fixture.whenStable();
 
     const request = http.expectOne({ method: 'PUT', url: '/api/departments/7' });
-    expect(request.request.body).toEqual({ id: 7, name: 'IT', description: '' });
-    request.flush({ id: 7, name: 'IT', description: null });
+    expect(request.request.body).toEqual({
+      id: 7,
+      name: 'IT',
+      description: '',
+      head: { id: 2, firstName: 'Anna', lastName: 'Nowak', jobTitle: 'Dyrektor' },
+    });
+    request.flush({ id: 7, name: 'IT', description: null, head: null });
     await vi.waitFor(() => {
       expect(navigate).toHaveBeenCalledWith(['/departments']);
     });

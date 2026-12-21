@@ -17,6 +17,8 @@
       <textarea matInput rows="3" [formField]="form.description"></textarea>
     </mat-form-field>
 
+    <app-employee-picker label="Kierownik" [formField]="form.head" />
+
     <div class="flex justify-end gap-2">
       <a mat-button routerLink="/departments">Anuluj</a>
       <button mat-flat-button type="submit" [disabled]="form().submitting()">Zapisz</button>

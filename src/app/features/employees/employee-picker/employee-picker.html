@@ -1,0 +1,34 @@
+<mat-form-field class="w-full">
+  <mat-label>{{ label() }}</mat-label>
+  <input
+    matInput
+    [value]="inputText()"
+    [disabled]="disabled()"
+    [matAutocomplete]="autocomplete"
+    (focus)="open()"
+    (input)="onInput($event)"
+    (blur)="onBlur(autocomplete.isOpen)"
+  />
+  @if (value() && !disabled()) {
+    <button mat-icon-button matSuffix type="button" aria-label="Wyczyść" (click)="clear($event)">
+      <mat-icon>close</mat-icon>
+    </button>
+  }
+  <mat-autocomplete
+    #autocomplete="matAutocomplete"
+    [displayWith]="displayName"
+    (optionSelected)="select($event)"
+    (closed)="syncText()"
+  >
+    @for (employee of options(); track employee.id) {
+      <mat-option [value]="employee">
+        <span>{{ employee.firstName }} {{ employee.lastName }}</span>
+        <span class="ml-2 text-xs text-on-surface-variant"> · {{ employee.jobTitle }}</span>
+      </mat-option>
+    } @empty {
+      <mat-option disabled>
+        {{ results.isLoading() ? 'Szukanie…' : 'Brak wyników' }}
+      </mat-option>
+    }
+  </mat-autocomplete>
+</mat-form-field>

@@ -15,6 +15,16 @@ export interface EmployeeFilter {
   departmentId: number | null;
 }
 
+export interface EmployeeSummary {
+  id: number;
+  firstName: string;
+  lastName: string;
+  jobTitle: string;
+}
+
+export const employeeFullName = (employee: Pick<EmployeeSummary, 'firstName' | 'lastName'> | null): string =>
+  employee ? `${employee.firstName} ${employee.lastName}` : '';
+
 export interface Employee {
   id: number;
   firstName: string;
@@ -24,6 +34,7 @@ export interface Employee {
   jobTitle: string;
   dateOfBirth: string | null;
   department: Department;
+  manager: EmployeeSummary | null;
   workLocation: string | null;
   hireDate: string | null;
   status: EmployeeStatus;
@@ -47,6 +58,7 @@ export const toDraft = (employee?: Employee): EmployeeDraft =>
         jobTitle: '',
         dateOfBirth: null,
         department: null,
+        manager: null,
         workLocation: '',
         hireDate: formatDate(new Date(), 'yyyy-MM-dd', 'en-US'),
         status: 'ACTIVE',
