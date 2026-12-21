@@ -4,13 +4,13 @@ An internal HR/CRM system for the company. An Angular SPA with no SSR. The REST 
 
 ## Commands
 
-| Command          | What it does                             |
-| ---------------- | ---------------------------------------- |
-| `npm start`      | dev server at http://localhost:4200      |
-| `npm run build`  | production build to `dist/flare/browser` |
-| `npm test`       | unit tests (Vitest, single run)          |
-| `npm run lint`   | ESLint (TS + templates)                  |
-| `npm run format` | Prettier (code and `.claude`)            |
+| Command          | What it does                               |
+| ---------------- | ------------------------------------------ |
+| `npm start`      | dev server at http://localhost:4200        |
+| `npm run build`  | production build to `dist/flare/browser`   |
+| `npm test`       | unit tests (Vitest, single run)            |
+| `npm run lint`   | ESLint (TS + templates)                    |
+| `npm run format` | Prettier (code, `AGENTS.md` and `.agents`) |
 
 The backend for local work: `cd ../FlareAPI && docker compose up -d && ./mvnw spring-boot:run` (API at :8080).
 
@@ -37,7 +37,7 @@ A new area of the system (e.g. clients, leave) means a new folder in `features/`
 
 ## Rules
 
-The detailed rules are in `.claude/rules/` and load automatically:
+The detailed rules are in `.agents/rules/` and load automatically:
 
 - `principles.md`: general principles (minimal code, quality, language)
 - `angular.md`: Angular 22 / TypeScript 6 standards
@@ -46,4 +46,4 @@ The detailed rules are in `.claude/rules/` and load automatically:
 
 ## Working with the backend
 
-Before changing `../FlareAPI`, read `../FlareAPI/.claude/CLAUDE.md` and `../FlareAPI/.claude/rules/`. They don't load automatically from this repo. Change the API contract (endpoints, DTOs, status codes) on both sides in a single step, and keep the TS types in `features/*/<area>.ts` in sync with the DTOs.
+Before changing `../FlareAPI`, read `../FlareAPI/AGENTS.md` and `../FlareAPI/.agents/rules/`. They don't load automatically from this repo. Change the API contract (endpoints, DTOs, status codes) on both sides in a single step, and keep the TS types in `features/*/<area>.ts` in sync with the DTOs.
