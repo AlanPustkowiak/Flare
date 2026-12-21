@@ -39,7 +39,7 @@ module.exports = defineConfig([
         { selector: "Property[key.name='standalone']", message: 'Components are standalone by default.' },
         {
           selector: "Property[key.name='styleUrl'], Property[key.name='styleUrls']",
-          message: 'Style with Material + Tailwind (see .claude/rules/ui.md).',
+          message: 'Style with Material + Tailwind (see .agents/rules/ui.md).',
         },
       ],
       'no-restricted-imports': [

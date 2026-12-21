@@ -8,7 +8,7 @@
     "test": "ng test --watch=false",
     "lint": "ng lint",
     "test:watch": "ng test",
-    "format": "prettier --write src \"*.{js,json}\" .claude"
+    "format": "prettier --write src \"*.{js,json}\" AGENTS.md .agents"
   },
   "private": true,
   "dependencies": {
