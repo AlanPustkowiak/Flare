@@ -1,5 +1,7 @@
 <app-page-header title="Pracownicy">
-  <a mat-flat-button routerLink="new"><mat-icon>add</mat-icon>Dodaj pracownika</a>
+  @if (canWrite()) {
+    <a mat-flat-button routerLink="new"><mat-icon>add</mat-icon>Dodaj pracownika</a>
+  }
 </app-page-header>
 
 <div class="flex flex-wrap gap-4">
@@ -47,7 +49,11 @@
     <ng-container matColumnDef="lastName">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>Nazwisko</th>
       <td mat-cell *matCellDef="let employee">
-        <a class="text-primary hover:underline" [routerLink]="[employee.id]">{{ employee.lastName }}</a>
+        @if (canWrite()) {
+          <a class="text-primary hover:underline" [routerLink]="[employee.id]">{{ employee.lastName }}</a>
+        } @else {
+          {{ employee.lastName }}
+        }
       </td>
     </ng-container>
     <ng-container matColumnDef="firstName">
@@ -87,10 +93,10 @@
       </td>
     </ng-container>
 
-    <tr mat-header-row *matHeaderRowDef="columns"></tr>
-    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    <tr mat-header-row *matHeaderRowDef="columns()"></tr>
+    <tr mat-row *matRowDef="let row; columns: columns()"></tr>
     <tr *matNoDataRow>
-      <td class="p-4 text-on-surface-variant" [attr.colspan]="columns.length">
+      <td class="p-4 text-on-surface-variant" [attr.colspan]="columns().length">
         {{ employees.isLoading() ? '' : 'Brak pracowników' }}
       </td>
     </tr>

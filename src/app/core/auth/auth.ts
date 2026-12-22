@@ -2,12 +2,19 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-export type Role = 'EMPLOYEE' | 'MANAGER' | 'HR' | 'ADMIN';
+export type Permission =
+  | 'EMPLOYEES_READ_ALL'
+  | 'EMPLOYEES_WRITE'
+  | 'DEPARTMENTS_WRITE'
+  | 'ACCOUNTS_MANAGE'
+  | 'PASSWORDS_RESET'
+  | 'ROLES_MANAGE';
 
 export interface CurrentUser {
   id: number;
   firstName: string;
-  role: Role;
+  roles: string[];
+  permissions: Permission[];
   mustChangePassword: boolean;
 }
 
@@ -16,6 +23,14 @@ export class Auth {
   private readonly http = inject(HttpClient);
 
   readonly currentUser = signal<CurrentUser | null>(null);
+
+  hasPermission(permission: Permission): boolean {
+    return this.currentUser()?.permissions.includes(permission) ?? false;
+  }
+
+  hasAnyPermission(...permissions: Permission[]): boolean {
+    return permissions.some((permission) => this.hasPermission(permission));
+  }
 
   async load() {
     try {
@@ -31,7 +46,7 @@ export class Auth {
     await this.load();
   }
 
-  async changePassword(currentPassword: string, newPassword: string) {
+  async changePassword(currentPassword: string | null, newPassword: string) {
     await firstValueFrom(this.http.put('/api/auth/password', { currentPassword, newPassword }));
     await this.load();
   }

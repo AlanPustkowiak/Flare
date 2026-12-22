@@ -4,7 +4,7 @@
     <span>Flare</span>
   </a>
   <nav mat-tab-nav-bar mat-stretch-tabs="false" class="flex-1" [tabPanel]="panel">
-    @for (section of sections; track section.label) {
+    @for (section of sections(); track section.label) {
       <button mat-tab-link type="button" [matMenuTriggerFor]="sectionMenu" [active]="isSectionActive(section)">
         {{ section.label }}
       </button>

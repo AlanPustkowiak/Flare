@@ -45,7 +45,13 @@ describe('Login', () => {
 
     expect((login.request.body as HttpParams).toString()).toBe('email=jan@flare.pl&password=tajne%20haslo');
     login.flush(null, { status: 204, statusText: 'No Content' });
-    const user = { id: 1, firstName: 'Jan', role: 'EMPLOYEE', mustChangePassword: false };
+    const user = {
+      id: 1,
+      firstName: 'Jan',
+      roles: ['Pracownik'],
+      permissions: [],
+      mustChangePassword: false,
+    };
     (await vi.waitFor(() => http.expectOne('/api/auth/me'))).flush(user);
 
     await vi.waitFor(() => {

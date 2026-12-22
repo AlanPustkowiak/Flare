@@ -1,0 +1,57 @@
+<div class="mx-auto max-w-xl">
+  <app-page-header [title]="title()" centered />
+
+  @if (role.isLoading() || permissions.isLoading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  @if (isSystemAdmin()) {
+    <p class="mb-4 rounded-lg border border-outline-variant bg-surface-container p-4 text-sm text-on-surface-variant">
+      Rola systemowa administratora posiada zawsze wszystkie uprawnienia i nie może być edytowana ani usunięta.
+    </p>
+  }
+
+  <form class="flex flex-col gap-2" [formRoot]="form">
+    <mat-form-field>
+      <mat-label>Nazwa</mat-label>
+      <input matInput [formField]="form.name" />
+      <mat-error>{{ form.name().errors()[0]?.message }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Opis</mat-label>
+      <textarea matInput rows="2" [formField]="form.description"></textarea>
+      <mat-error>{{ form.description().errors()[0]?.message }}</mat-error>
+    </mat-form-field>
+
+    <section class="mt-2 flex flex-col gap-4">
+      <h2 class="m-0 text-base font-medium">Uprawnienia</h2>
+      @for (group of permissionGroups(); track group.name) {
+        <div class="rounded-lg border border-outline-variant p-4">
+          <h3 class="m-0 mb-2 text-sm font-medium text-on-surface-variant">{{ group.name }}</h3>
+          <div class="flex flex-col gap-2">
+            @for (permission of group.items; track permission.code) {
+              <mat-checkbox
+                [checked]="hasPermission(permission.code)"
+                [disabled]="isSystemAdmin()"
+                (change)="togglePermission(permission.code, $event.checked)"
+              >
+                <span class="block">{{ permission.label }}</span>
+                <span class="block text-xs text-on-surface-variant">{{ permission.description }}</span>
+              </mat-checkbox>
+            }
+          </div>
+        </div>
+      }
+    </section>
+
+    <div class="mt-4 flex justify-end gap-2">
+      @if (isSystemAdmin()) {
+        <a mat-button routerLink="/roles">Wróć</a>
+      } @else {
+        <a mat-button routerLink="/roles">Anuluj</a>
+        <button mat-flat-button type="submit" [disabled]="form().submitting()">Zapisz</button>
+      }
+    </div>
+  </form>
+</div>

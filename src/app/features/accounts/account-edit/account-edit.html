@@ -1,0 +1,61 @@
+<div class="mx-auto max-w-xl">
+  <app-page-header title="Edytuj konto" centered />
+
+  @if (account.isLoading() || roles.isLoading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  @if (account.value(); as current) {
+    <div class="mb-6 rounded-lg border border-outline-variant bg-surface-container p-4 text-sm">
+      <p class="m-0 font-medium text-on-surface">{{ displayName() }}</p>
+      <p class="m-0 mt-1 text-on-surface-variant">Login: {{ current.email }}</p>
+      @if (current.lastLoginAt) {
+        <p class="m-0 mt-1 text-on-surface-variant">
+          Ostatnie logowanie: {{ current.lastLoginAt | date: 'yyyy-MM-dd HH:mm' }}
+        </p>
+      }
+      @if (current.locked) {
+        <p class="m-0 mt-1 text-error">Konto jest tymczasowo zablokowane po nieudanych próbach logowania.</p>
+      }
+    </div>
+
+    <form class="flex flex-col gap-4" [formRoot]="form">
+      <div class="flex flex-col gap-1">
+        <mat-slide-toggle
+          [checked]="form.enabled().value()"
+          [disabled]="isSelf()"
+          (change)="setEnabled($event.checked)"
+        >
+          Konto aktywne
+        </mat-slide-toggle>
+        @if (isSelf()) {
+          <p class="m-0 text-xs text-on-surface-variant">Nie możesz dezaktywować własnego konta.</p>
+        }
+      </div>
+
+      <section class="flex flex-col gap-2">
+        <h2 class="m-0 text-base font-medium">Role</h2>
+        <div class="rounded-lg border border-outline-variant p-4">
+          <div class="flex flex-col gap-2">
+            @for (role of roles.value(); track role.id) {
+              <mat-checkbox [checked]="hasRole(role.id)" (change)="toggleRole(role.id, $event.checked)">
+                <span class="block">{{ role.name }}</span>
+                @if (role.description) {
+                  <span class="block text-xs text-on-surface-variant">{{ role.description }}</span>
+                }
+              </mat-checkbox>
+            }
+          </div>
+        </div>
+        @if (form.roleIds().touched() && form.roleIds().invalid()) {
+          <p class="m-0 text-xs text-error">{{ form.roleIds().errors()[0]?.message }}</p>
+        }
+      </section>
+
+      <div class="mt-2 flex justify-end gap-2">
+        <a mat-button routerLink="/accounts">Anuluj</a>
+        <button mat-flat-button type="submit" [disabled]="form().submitting()">Zapisz</button>
+      </div>
+    </form>
+  }
+</div>

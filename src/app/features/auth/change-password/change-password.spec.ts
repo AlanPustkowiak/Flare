@@ -14,7 +14,13 @@ describe('ChangePassword', () => {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
     http = TestBed.inject(HttpTestingController);
     navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    TestBed.inject(Auth).currentUser.set({ id: 1, firstName: 'Jan', role: 'EMPLOYEE', mustChangePassword: true });
+    TestBed.inject(Auth).currentUser.set({
+      id: 1,
+      firstName: 'Jan',
+      roles: ['Pracownik'],
+      permissions: [],
+      mustChangePassword: true,
+    });
   });
 
   async function submit(...passwords: string[]) {
@@ -30,14 +36,21 @@ describe('ChangePassword', () => {
     return element;
   }
 
-  it('changes the password, refreshes the user and goes to the welcome page', async () => {
-    const element = await submit('haslo-od-admina', 'moje nowe haslo', 'moje nowe haslo');
+  it('changes a forced temporary password without asking for the current password', async () => {
+    const element = await submit('moje nowe haslo', 'moje nowe haslo');
     expect(element.textContent).toContain('Twoje hasło ustawił administrator');
+    expect(element.textContent).not.toContain('Obecne hasło');
 
     const change = http.expectOne({ method: 'PUT', url: '/api/auth/password' });
-    expect(change.request.body).toEqual({ currentPassword: 'haslo-od-admina', newPassword: 'moje nowe haslo' });
+    expect(change.request.body).toEqual({ currentPassword: null, newPassword: 'moje nowe haslo' });
     change.flush(null, { status: 204, statusText: 'No Content' });
-    const user = { id: 1, firstName: 'Jan', role: 'EMPLOYEE', mustChangePassword: false };
+    const user = {
+      id: 1,
+      firstName: 'Jan',
+      roles: ['Pracownik'],
+      permissions: [],
+      mustChangePassword: false,
+    };
     (await vi.waitFor(() => http.expectOne('/api/auth/me'))).flush(user);
 
     await vi.waitFor(() => {
@@ -46,8 +59,35 @@ describe('ChangePassword', () => {
     expect(TestBed.inject(Auth).currentUser()).toEqual(user);
   });
 
+  it('requires the current password for a voluntary password change', async () => {
+    TestBed.inject(Auth).currentUser.set({
+      id: 1,
+      firstName: 'Jan',
+      roles: ['Pracownik'],
+      permissions: [],
+      mustChangePassword: false,
+    });
+    const element = await submit('stare-haslo-123', 'moje nowe haslo', 'moje nowe haslo');
+    expect(element.textContent).toContain('Obecne hasło');
+
+    const change = http.expectOne({ method: 'PUT', url: '/api/auth/password' });
+    expect(change.request.body).toEqual({ currentPassword: 'stare-haslo-123', newPassword: 'moje nowe haslo' });
+    change.flush(null, { status: 204, statusText: 'No Content' });
+    (await vi.waitFor(() => http.expectOne('/api/auth/me'))).flush({
+      id: 1,
+      firstName: 'Jan',
+      roles: ['Pracownik'],
+      permissions: [],
+      mustChangePassword: false,
+    });
+
+    await vi.waitFor(() => {
+      expect(navigate).toHaveBeenCalledWith(['/']);
+    });
+  });
+
   it('does not send a password that is too short or repeated wrong', async () => {
-    const element = await submit('haslo-od-admina', 'krotkie', 'inne');
+    const element = await submit('krotkie', 'inne');
 
     expect(element.textContent).toContain('Nowe hasło musi mieć co najmniej 12 znaków');
     expect(element.textContent).toContain('Hasła nie są takie same');

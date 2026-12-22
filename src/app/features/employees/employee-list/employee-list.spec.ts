@@ -7,6 +7,7 @@ import { MatPaginatorHarness } from '@angular/material/paginator/testing';
 import { MatSelectHarness } from '@angular/material/select/testing';
 import { MatSortHeaderHarness } from '@angular/material/sort/testing';
 import { provideRouter } from '@angular/router';
+import { Auth } from '../../../core/auth/auth';
 import { Page } from '../../../core/page';
 import { Employee } from '../employee';
 import { employee } from '../employee.fixture';
@@ -80,5 +81,23 @@ describe('EmployeeList', () => {
 
     expect(await respond((await header('Nazwisko')).click())).toMatchObject({ sort: 'lastName,desc', page: '0' });
     expect(await respond((await header('Departament')).click())).toMatchObject({ sort: 'department.name,asc' });
+  });
+
+  it('shows write actions only with EMPLOYEES_WRITE permission', async () => {
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).not.toContain('Dodaj pracownika');
+    expect(element.querySelector('[aria-label="Usuń pracownika"]')).toBeNull();
+
+    TestBed.inject(Auth).currentUser.set({
+      id: 1,
+      firstName: 'Anna',
+      roles: ['HR'],
+      permissions: ['EMPLOYEES_WRITE'],
+      mustChangePassword: false,
+    });
+    await fixture.whenStable();
+
+    expect(element.textContent).toContain('Dodaj pracownika');
+    expect(element.querySelector('[aria-label="Usuń pracownika"]')).not.toBeNull();
   });
 });
