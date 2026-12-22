@@ -11,6 +11,6 @@ export const authGuard: CanActivateFn = (_route, state) => {
 };
 
 export const permissionGuard =
-  (permission: Permission): CanActivateFn =>
+  (...permissions: Permission[]): CanActivateFn =>
   () =>
-    inject(Auth).hasPermission(permission) ? true : inject(Router).createUrlTree(['/']);
+    inject(Auth).hasAnyPermission(...permissions) ? true : inject(Router).createUrlTree(['/']);

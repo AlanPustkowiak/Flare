@@ -14,7 +14,7 @@ interface NavItem {
   path: string;
   label: string;
   icon: string;
-  permission?: Permission;
+  permissions?: Permission[];
 }
 
 interface NavSection {
@@ -54,13 +54,31 @@ export default class Shell {
     {
       label: 'HR',
       items: [
-        { path: '/employees', label: 'Pracownicy', icon: 'groups' },
-        { path: '/departments', label: 'Departamenty', icon: 'corporate_fare' },
+        {
+          path: '/employees',
+          label: 'Pracownicy',
+          icon: 'groups',
+          permissions: ['EMPLOYEES_READ_ALL', 'EMPLOYEES_WRITE'],
+        },
+        {
+          path: '/departments',
+          label: 'Departamenty',
+          icon: 'corporate_fare',
+          permissions: ['EMPLOYEES_READ_ALL', 'EMPLOYEES_WRITE', 'DEPARTMENTS_WRITE'],
+        },
       ],
     },
     {
       label: 'Administracja',
-      items: [{ path: '/roles', label: 'Role', icon: 'admin_panel_settings', permission: 'ROLES_MANAGE' }],
+      items: [
+        {
+          path: '/accounts',
+          label: 'Konta',
+          icon: 'manage_accounts',
+          permissions: ['ACCOUNTS_MANAGE', 'PASSWORDS_RESET'],
+        },
+        { path: '/roles', label: 'Role', icon: 'admin_panel_settings', permissions: ['ROLES_MANAGE'] },
+      ],
     },
   ];
 
@@ -69,7 +87,7 @@ export default class Shell {
     this.allSections
       .map((section) => ({
         ...section,
-        items: section.items.filter((item) => !item.permission || this.auth.hasPermission(item.permission)),
+        items: section.items.filter((item) => !item.permissions || this.auth.hasAnyPermission(...item.permissions)),
       }))
       .filter((section) => section.items.length > 0),
   );

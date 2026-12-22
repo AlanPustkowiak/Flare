@@ -1,0 +1,92 @@
+<div class="mx-auto max-w-xl">
+  <app-page-header title="Nowe konto" centered />
+
+  @if (roles.isLoading()) {
+    <mat-progress-bar mode="indeterminate" />
+  }
+
+  <form class="flex flex-col gap-2" [formRoot]="form">
+    <mat-form-field>
+      <mat-label>Pracownik</mat-label>
+      <input
+        matInput
+        [value]="employeeText()"
+        [matAutocomplete]="employeeAuto"
+        (focus)="openEmployees()"
+        (input)="onEmployeeInput($event)"
+        (blur)="syncEmployeeText(employeeAuto.isOpen)"
+      />
+      @if (form.employee().value()) {
+        <button mat-icon-button matSuffix type="button" aria-label="Wyczyść wybór" (click)="clearEmployee($event)">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+      <mat-autocomplete
+        #employeeAuto="matAutocomplete"
+        [displayWith]="displayEmployee"
+        (optionSelected)="selectEmployee($event)"
+        (closed)="syncEmployeeText(false)"
+      >
+        @for (employee of availableEmployees.value(); track employee.id) {
+          <mat-option [value]="employee">
+            <span>{{ employee.firstName }} {{ employee.lastName }}</span>
+            <span class="ml-2 text-xs text-on-surface-variant">{{ employee.email }}</span>
+          </mat-option>
+        } @empty {
+          <mat-option disabled>
+            {{ availableEmployees.isLoading() ? 'Szukanie…' : 'Brak pracowników bez konta' }}
+          </mat-option>
+        }
+      </mat-autocomplete>
+      <mat-hint>Loginem konta będzie adres email pracownika</mat-hint>
+      @if (form.employee().touched() && form.employee().invalid()) {
+        <mat-error>{{ form.employee().errors()[0]?.message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Hasło tymczasowe</mat-label>
+      <input
+        matInput
+        [type]="showPassword() ? 'text' : 'password'"
+        autocomplete="new-password"
+        [formField]="form.temporaryPassword"
+      />
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        [attr.aria-label]="showPassword() ? 'Ukryj hasło' : 'Pokaż hasło'"
+        (click)="showPassword.set(!showPassword())"
+      >
+        <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+      </button>
+      <mat-hint>Przekaż hasło pracownikowi — przy pierwszym logowaniu system wymusi jego zmianę</mat-hint>
+      <mat-error>{{ form.temporaryPassword().errors()[0]?.message }}</mat-error>
+    </mat-form-field>
+
+    <section class="mt-2 flex flex-col gap-2">
+      <h2 class="m-0 text-base font-medium">Role</h2>
+      <div class="rounded-lg border border-outline-variant p-4">
+        <div class="flex flex-col gap-2">
+          @for (role of roles.value(); track role.id) {
+            <mat-checkbox [checked]="hasRole(role.id)" (change)="toggleRole(role.id, $event.checked)">
+              <span class="block">{{ role.name }}</span>
+              @if (role.description) {
+                <span class="block text-xs text-on-surface-variant">{{ role.description }}</span>
+              }
+            </mat-checkbox>
+          }
+        </div>
+      </div>
+      @if (form.roleIds().touched() && form.roleIds().invalid()) {
+        <p class="m-0 text-xs text-error">{{ form.roleIds().errors()[0]?.message }}</p>
+      }
+    </section>
+
+    <div class="mt-4 flex justify-end gap-2">
+      <a mat-button routerLink="/accounts">Anuluj</a>
+      <button mat-flat-button type="submit" [disabled]="form().submitting()">Utwórz konto</button>
+    </div>
+  </form>
+</div>

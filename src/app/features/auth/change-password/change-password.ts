@@ -34,11 +34,11 @@ export default class ChangePassword {
   protected readonly form = form(
     signal({ currentPassword: '', newPassword: '', repeatedPassword: '' }),
     (password) => {
-      required(password.currentPassword, { message: 'Podaj obecne hasło' });
+      required(password.currentPassword, { message: 'Podaj obecne hasło', when: () => !this.forced() });
       required(password.newPassword, { message: 'Podaj nowe hasło' });
       minLength(password.newPassword, 12, { message: 'Nowe hasło musi mieć co najmniej 12 znaków' });
       validate(password.newPassword, ({ value, valueOf }) =>
-        value() === valueOf(password.currentPassword)
+        !this.forced() && value() === valueOf(password.currentPassword)
           ? { kind: 'unchanged', message: 'Nowe hasło musi się różnić od obecnego' }
           : undefined,
       );
@@ -53,7 +53,7 @@ export default class ChangePassword {
       submission: {
         action: async (password) => {
           const { currentPassword, newPassword } = password().value();
-          await this.auth.changePassword(currentPassword, newPassword);
+          await this.auth.changePassword(this.forced() ? null : currentPassword, newPassword);
           this.snackBar.open('Zmieniono hasło');
           await this.router.navigate(['/']);
         },
