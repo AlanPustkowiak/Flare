@@ -14,7 +14,13 @@ describe('ChangePassword', () => {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
     http = TestBed.inject(HttpTestingController);
     navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
-    TestBed.inject(Auth).currentUser.set({ id: 1, firstName: 'Jan', role: 'EMPLOYEE', mustChangePassword: true });
+    TestBed.inject(Auth).currentUser.set({
+      id: 1,
+      firstName: 'Jan',
+      roles: ['Pracownik'],
+      permissions: [],
+      mustChangePassword: true,
+    });
   });
 
   async function submit(...passwords: string[]) {
@@ -37,7 +43,13 @@ describe('ChangePassword', () => {
     const change = http.expectOne({ method: 'PUT', url: '/api/auth/password' });
     expect(change.request.body).toEqual({ currentPassword: 'haslo-od-admina', newPassword: 'moje nowe haslo' });
     change.flush(null, { status: 204, statusText: 'No Content' });
-    const user = { id: 1, firstName: 'Jan', role: 'EMPLOYEE', mustChangePassword: false };
+    const user = {
+      id: 1,
+      firstName: 'Jan',
+      roles: ['Pracownik'],
+      permissions: [],
+      mustChangePassword: false,
+    };
     (await vi.waitFor(() => http.expectOne('/api/auth/me'))).flush(user);
 
     await vi.waitFor(() => {

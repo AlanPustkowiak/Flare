@@ -1,5 +1,5 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -8,11 +8,18 @@ import { MatTabLink, MatTabNav, MatTabNavPanel } from '@angular/material/tabs';
 import { MatToolbar } from '@angular/material/toolbar';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { Auth } from '../auth/auth';
+import { Auth, Permission } from '../auth/auth';
+
+interface NavItem {
+  path: string;
+  label: string;
+  icon: string;
+  permission?: Permission;
+}
 
 interface NavSection {
   label: string;
-  items: { path: string; label: string; icon: string }[];
+  items: NavItem[];
 }
 
 @Component({
@@ -43,9 +50,7 @@ export default class Shell {
     ),
     { initialValue: this.router.url },
   );
-
-  protected readonly auth = inject(Auth);
-  protected readonly sections: NavSection[] = [
+  private readonly allSections: NavSection[] = [
     {
       label: 'HR',
       items: [
@@ -53,7 +58,21 @@ export default class Shell {
         { path: '/departments', label: 'Departamenty', icon: 'corporate_fare' },
       ],
     },
+    {
+      label: 'Administracja',
+      items: [{ path: '/roles', label: 'Role', icon: 'admin_panel_settings', permission: 'ROLES_MANAGE' }],
+    },
   ];
+
+  protected readonly auth = inject(Auth);
+  protected readonly sections = computed(() =>
+    this.allSections
+      .map((section) => ({
+        ...section,
+        items: section.items.filter((item) => !item.permission || this.auth.hasPermission(item.permission)),
+      }))
+      .filter((section) => section.items.length > 0),
+  );
 
   protected isSectionActive(section: NavSection): boolean {
     const path = this.url().split('?')[0] ?? '';

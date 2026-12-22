@@ -1,0 +1,66 @@
+<app-page-header title="Role">
+  <a mat-flat-button routerLink="new"><mat-icon>add</mat-icon>Dodaj rolę</a>
+</app-page-header>
+
+@if (roles.isLoading() || permissions.isLoading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  @for (role of roles.value(); track role.id) {
+    <mat-card appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>
+          <a class="text-primary hover:underline" [routerLink]="[role.id]">{{ role.name }}</a>
+        </mat-card-title>
+        @if (role.systemAdmin) {
+          <mat-card-subtitle>Rola systemowa</mat-card-subtitle>
+        }
+      </mat-card-header>
+      <mat-card-content>
+        <div class="mt-2 flex flex-col gap-3">
+          @if (role.description) {
+            <p class="m-0 text-on-surface-variant">{{ role.description }}</p>
+          }
+          <p class="m-0 text-sm text-on-surface-variant">
+            Przypisane konta: <span class="text-on-surface">{{ role.accountCount }}</span>
+          </p>
+          @if (role.permissions.length > 0) {
+            <mat-chip-set aria-label="Uprawnienia roli">
+              @for (permission of role.permissions; track permission) {
+                <mat-chip>{{ permissionLabel(permission) }}</mat-chip>
+              }
+            </mat-chip-set>
+          } @else {
+            <p class="m-0 text-sm text-on-surface-variant">Brak przypisanych uprawnień</p>
+          }
+        </div>
+      </mat-card-content>
+      <mat-card-actions align="end">
+        @if (role.systemAdmin) {
+          <a mat-button [routerLink]="[role.id]">Podgląd</a>
+        } @else {
+          <span
+            [matTooltip]="
+              role.accountCount > 0 ? 'Nie można usunąć roli przypisanej do kont użytkowników' : 'Usuń rolę'
+            "
+          >
+            <button
+              mat-icon-button
+              type="button"
+              aria-label="Usuń rolę"
+              [disabled]="role.accountCount > 0"
+              (click)="delete(role)"
+            >
+              <mat-icon>delete</mat-icon>
+            </button>
+          </span>
+        }
+      </mat-card-actions>
+    </mat-card>
+  } @empty {
+    @if (!roles.isLoading()) {
+      <p class="text-on-surface-variant">Brak ról</p>
+    }
+  }
+</div>

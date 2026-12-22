@@ -56,7 +56,13 @@ describe('httpErrors', () => {
 
   it('logs the user out and sends them to the login page when the session expires', async () => {
     const { http, backend, auth, navigate, snackBar } = setUp();
-    auth.currentUser.set({ id: 1, firstName: 'Jan', role: 'EMPLOYEE', mustChangePassword: false });
+    auth.currentUser.set({
+      id: 1,
+      firstName: 'Jan',
+      roles: ['Pracownik'],
+      permissions: [],
+      mustChangePassword: false,
+    });
 
     const request = firstValueFrom(http.get('/api/employees'));
     backend.expectOne('/api/employees').flush(null, { status: 401, statusText: 'Unauthorized' });

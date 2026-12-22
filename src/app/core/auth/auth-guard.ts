@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { Auth } from './auth';
+import { Auth, Permission } from './auth';
 
 export const authGuard: CanActivateFn = (_route, state) => {
   const user = inject(Auth).currentUser();
@@ -9,3 +9,8 @@ export const authGuard: CanActivateFn = (_route, state) => {
   if (user.mustChangePassword && state.url !== '/change-password') return router.createUrlTree(['/change-password']);
   return true;
 };
+
+export const permissionGuard =
+  (permission: Permission): CanActivateFn =>
+  () =>
+    inject(Auth).hasPermission(permission) ? true : inject(Router).createUrlTree(['/']);
