@@ -14,6 +14,24 @@ import Shell from './shell';
 class DummyPage {}
 
 describe('Shell', () => {
+  it('hides HR and Administracja tabs for a regular employee without module permissions', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([{ path: '', component: DummyPage }])],
+    });
+    TestBed.inject(Auth).currentUser.set({
+      id: 2,
+      firstName: 'Jan',
+      roles: ['Pracownik'],
+      permissions: [],
+      mustChangePassword: false,
+    });
+    const fixture = TestBed.createComponent(Shell);
+    fixture.detectChanges();
+
+    const loader = TestbedHarnessEnvironment.loader(fixture);
+    expect(await loader.getAllHarnesses(MatTabLinkHarness)).toHaveLength(0);
+  });
+
   it('groups Pracownicy and Departamenty under an HR dropdown and marks HR active on child routes', async () => {
     TestBed.configureTestingModule({
       providers: [
@@ -26,6 +44,13 @@ describe('Shell', () => {
           { path: 'roles', component: DummyPage },
         ]),
       ],
+    });
+    TestBed.inject(Auth).currentUser.set({
+      id: 1,
+      firstName: 'Anna',
+      roles: ['HR'],
+      permissions: ['EMPLOYEES_READ_ALL', 'EMPLOYEES_WRITE', 'DEPARTMENTS_WRITE'],
+      mustChangePassword: false,
     });
     const router = TestBed.inject(Router);
     const fixture = TestBed.createComponent(Shell);
@@ -54,13 +79,14 @@ describe('Shell', () => {
     expect(await hrTab.isActive()).toBe(true);
   });
 
-  it('shows the Administracja menu only for users with ROLES_MANAGE permission', async () => {
+  it('shows the Administracja menu items according to permissions', async () => {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter([
           { path: '', component: DummyPage },
+          { path: 'accounts', component: DummyPage },
           { path: 'roles', component: DummyPage },
         ]),
       ],
@@ -69,7 +95,7 @@ describe('Shell', () => {
       id: 1,
       firstName: 'Administrator',
       roles: ['Administrator'],
-      permissions: ['ROLES_MANAGE'],
+      permissions: ['ACCOUNTS_MANAGE', 'ROLES_MANAGE'],
       mustChangePassword: false,
     });
     const router = TestBed.inject(Router);
@@ -81,8 +107,15 @@ describe('Shell', () => {
     const adminMenu = await loader.getHarness(MatMenuHarness.with({ triggerText: /Administracja/ }));
     await adminMenu.open();
     const items = await adminMenu.getItems();
-    expect(await Promise.all(items.map((item) => item.getText()))).toEqual(['admin_panel_settings Role']);
+    expect(await Promise.all(items.map((item) => item.getText()))).toEqual([
+      'manage_accounts Konta',
+      'admin_panel_settings Role',
+    ]);
     await adminMenu.close();
+
+    await router.navigateByUrl('/accounts');
+    await fixture.whenStable();
+    expect(await adminTab.isActive()).toBe(true);
 
     await router.navigateByUrl('/roles');
     await fixture.whenStable();

@@ -28,6 +28,10 @@ export class Auth {
     return this.currentUser()?.permissions.includes(permission) ?? false;
   }
 
+  hasAnyPermission(...permissions: Permission[]): boolean {
+    return permissions.some((permission) => this.hasPermission(permission));
+  }
+
   async load() {
     try {
       this.currentUser.set(await firstValueFrom(this.http.get<CurrentUser>('/api/auth/me')));
@@ -42,7 +46,7 @@ export class Auth {
     await this.load();
   }
 
-  async changePassword(currentPassword: string, newPassword: string) {
+  async changePassword(currentPassword: string | null, newPassword: string) {
     await firstValueFrom(this.http.put('/api/auth/password', { currentPassword, newPassword }));
     await this.load();
   }

@@ -1,5 +1,7 @@
 <app-page-header title="Departamenty">
-  <a mat-flat-button routerLink="new"><mat-icon>add</mat-icon>Dodaj departament</a>
+  @if (canWrite()) {
+    <a mat-flat-button routerLink="new"><mat-icon>add</mat-icon>Dodaj departament</a>
+  }
 </app-page-header>
 
 @if (departments.isLoading()) {
@@ -11,7 +13,11 @@
     <mat-card appearance="outlined">
       <mat-card-header>
         <mat-card-title>
-          <a class="text-primary hover:underline" [routerLink]="[department.id]">{{ department.name }}</a>
+          @if (canWrite()) {
+            <a class="text-primary hover:underline" [routerLink]="[department.id]">{{ department.name }}</a>
+          } @else {
+            {{ department.name }}
+          }
         </mat-card-title>
       </mat-card-header>
       <mat-card-content>
@@ -25,11 +31,13 @@
           </p>
         }
       </mat-card-content>
-      <mat-card-actions align="end">
-        <button mat-icon-button type="button" aria-label="Usuń departament" (click)="delete(department)">
-          <mat-icon>delete</mat-icon>
-        </button>
-      </mat-card-actions>
+      @if (canWrite()) {
+        <mat-card-actions align="end">
+          <button mat-icon-button type="button" aria-label="Usuń departament" (click)="delete(department)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-card-actions>
+      }
     </mat-card>
   } @empty {
     @if (!departments.isLoading()) {
